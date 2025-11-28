@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA - Real-Time Safety Protection</title>
+    <meta name="theme-color" content="#dc2626">
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/x-icon" href="assets/icons/icon-192.png">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <div class="aura-logo">🛡️</div>
+            <h1>AURA</h1>
+            <p>Real-Time Safety Protection</p>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+            <div class="loading-steps">
+                <div class="step active" id="step1">Initializing GPS</div>
+                <div class="step" id="step2">Loading Safety Data</div>
+                <div class="step" id="step3">Connecting to Network</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Permission Requests -->
+    <div id="permissionModal" class="modal hidden">
+        <div class="modal-content">
+            <h2>🔐 Permissions Required</h2>
+            <p>For AURA to protect you, we need:</p>
+            <ul class="permission-list">
+                <li>📍 <strong>Location Access</strong> - For real-time safety monitoring</li>
+                <li>📞 <strong>Phone Access</strong> - For emergency calls</li>
+                <li>🎤 <strong>Microphone</strong> - For voice SOS and evidence</li>
+                <li>📷 <strong>Camera</strong> - For incident documentation</li>
+            </ul>
+            <div class="permission-actions">
+                <button class="btn-secondary" id="denyPermissions">Deny</button>
+                <button class="btn-primary" id="grantPermissions">Allow All</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="app" class="app-container hidden">
+        <!-- Header with Real-time Status -->
+        <header class="app-header">
+            <div class="header-left">
+                <h1>🛡️ AURA</h1>
+                <div class="gps-status">
+                    <span class="gps-dot" id="gpsDot"></span>
+                    <span id="gpsStatus">Acquiring GPS...</span>
+                </div>
+            </div>
+            <div class="safety-score">
+                <div class="score-circle">
+                    <span id="currentScore">--</span>
+                </div>
+                <span class="score-label">Live Safety</span>
+            </div>
+        </header>
+
+        <!-- Real-time Location & Safety -->
+        <section class="location-section">
+            <div class="section-header">
+                <h3>📍 Current Location</h3>
+                <button class="refresh-btn" id="refreshLocation">🔄</button>
+            </div>
+            <div class="location-info">
+                <div class="address" id="currentAddress">Getting your location...</div>
+                <div class="coordinates" id="currentCoordinates"></div>
+                <div class="location-stats">
+                    <div class="stat">
+                        <span class="stat-value" id="accuracy">--</span>
+                        <span class="stat-label">Accuracy</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value" id="lastUpdate">--</span>
+                        <span class="stat-label">Last Update</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Safety Alerts -->
+        <section class="alerts-section">
+            <div class="section-header">
+                <h3>🚨 Live Safety Alerts</h3>
+                <span class="alert-badge" id="alertCount">0</span>
+            </div>
+            <div class="alerts-container" id="liveAlerts">
+                <div class="alert-item info">
+                    <div class="alert-icon">📡</div>
+                    <div class="alert-content">
+                        <div class="alert-title">AURA Active</div>
+                        <div class="alert-message">Monitoring your safety in real-time</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Emergency Contacts -->
+        <section class="contacts-section">
+            <div class="section-header">
+                <h3>👥 Emergency Contacts</h3>
+                <button class="add-btn" id="addContact">+</button>
+            </div>
+            <div class="contacts-list" id="contactsList">
+                <div class="contact-item default">
+                    <div class="contact-avatar">🚨</div>
+                    <div class="contact-info">
+                        <div class="contact-name">Emergency Services</div>
+                        <div class="contact-number">911 / 112</div>
+                    </div>
+                    <button class="contact-call" data-number="911">📞</button>
+                </div>
+                <!-- Dynamic contacts will be added here -->
+            </div>
+        </section>
+
+        <!-- Safety Tools -->
+        <section class="tools-section">
+            <h3>🛠️ Safety Tools</h3>
+            <div class="tools-grid">
+                <button class="tool-btn" id="shareLiveLocation">
+                    <span class="tool-icon">📍</span>
+                    <span class="tool-label">Share Live</span>
+                    <span class="tool-status" id="shareStatus">OFF</span>
+                </button>
+                <button class="tool-btn" id="startTrip">
+                    <span class="tool-icon">🚶‍♀️</span>
+                    <span class="tool-label">Safe Trip</span>
+                    <span class="tool-status" id="tripStatus">OFF</span>
+                </button>
+                <button class="tool-btn" id="audioRecording">
+                    <span class="tool-icon">🎙️</span>
+                    <span class="tool-label">Record</span>
+                    <span class="tool-status" id="recordStatus">OFF</span>
+                </button>
+                <button class="tool-btn" id="fakeCall">
+                    <span class="tool-icon">📞</span>
+                    <span class="tool-label">Fake Call</span>
+                </button>
+                <button class="tool-btn" id="siren">
+                    <span class="tool-icon">🚨</span>
+                    <span class="tool-label">Siren</span>
+                </button>
+                <button class="tool-btn" id="evidenceMode">
+                    <span class="tool-icon">📸</span>
+                    <span class="tool-label">Evidence</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="quick-actions">
+            <div class="action-grid">
+                <button class="action-btn secondary" id="checkIn">
+                    <span class="action-icon">✅</span>
+                    <span>I'm Safe</span>
+                </button>
+                <button class="action-btn secondary" id="reportIncident">
+                    <span class="action-icon">📝</span>
+                    <span>Report</span>
+                </button>
+                <button class="action-btn primary" id="quickSOS">
+                    <span class="action-icon">🆘</span>
+                    <span>Quick SOS</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Emergency Footer -->
+        <footer class="emergency-footer">
+            <button class="emergency-btn" id="emergencyTrigger">
+                <span class="emergency-icon">🚨</span>
+                <span class="emergency-text">HOLD FOR EMERGENCY</span>
+            </button>
+        </footer>
+    </div>
+
+    <!-- Active Trip Modal -->
+    <div id="tripModal" class="modal hidden">
+        <div class="modal-content">
+            <h2>🚶‍♀️ Safe Trip Active</h2>
+            <div class="trip-info">
+                <div class="trip-stat">
+                    <span class="trip-label">Duration</span>
+                    <span class="trip-value" id="tripDuration">00:00</span>
+                </div>
+                <div class="trip-stat">
+                    <span class="trip-label">Location Shared</span>
+                    <span class="trip-value" id="tripShares">0 contacts</span>
+                </div>
+                <div class="trip-stat">
+                    <span class="trip-label">Safety Check</span>
+                    <span class="trip-value" id="tripSafety">Active</span>
+                </div>
+            </div>
+            <div class="trip-actions">
+                <button class="btn-secondary" id="endTrip">End Trip</button>
+                <button class="btn-primary" id="extendTrip">Extend 30min</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Emergency Active Modal -->
+    <div id="emergencyModal" class="modal hidden">
+        <div class="modal-content emergency-active">
+            <div class="emergency-header">
+                <h2>🚨 EMERGENCY ACTIVATED</h2>
+                <div class="emergency-timer">
+                    <span id="emergencyTimer">30</span>s
+                </div>
+            </div>
+            <div class="emergency-status">
+                <div class="status-item">
+                    <span class="status-icon">📍</span>
+                    <span class="status-text">Location shared with emergency contacts</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-icon">📞</span>
+                    <span class="status-text">Emergency services alerted</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-icon">🎥</span>
+                    <span class="status-text">Recording evidence</span>
+                </div>
+            </div>
+            <div class="emergency-actions">
+                <button class="btn-secondary" id="cancelEmergency">FALSE ALARM</button>
+                <button class="btn-primary" id="callEmergency">CALL 911 NOW</button>
+            </div>
+            <div class="emergency-audio">
+                <audio id="sirenAudio" loop>
+                    <source src="assets/sounds/sos.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Contact Modal -->
+    <div id="contactModal" class="modal hidden">
+        <div class="modal-content">
+            <h2>👥 Add Emergency Contact</h2>
+            <div class="contact-form">
+                <input type="text" id="contactName" placeholder="Contact Name" class="form-input">
+                <input type="tel" id="contactNumber" placeholder="Phone Number" class="form-input">
+                <select id="contactRelation" class="form-input">
+                    <option value="family">Family</option>
+                    <option value="friend">Friend</option>
+                    <option value="partner">Partner</option>
+                    <option value="colleague">Colleague</option>
+                </select>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-secondary" id="cancelContact">Cancel</button>
+                <button class="btn-primary" id="saveContact">Save Contact</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifications -->
+    <div id="notificationContainer" class="notification-container"></div>
+
+    <!-- Audio Elements -->
+    <audio id="alertSound" preload="auto">
+        <source src="assets/sounds/alert.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="confirmSound" preload="auto">
+        <source src="assets/sounds/confirm.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

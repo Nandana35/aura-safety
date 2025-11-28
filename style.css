@@ -1,0 +1,790 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #dc2626;
+    --primary-dark: #b91c1c;
+    --primary-light: #fef2f2;
+    --safe: #16a34a;
+    --warning: #d97706;
+    --danger: #dc2626;
+    --dark-bg: #0f172a;
+    --card-bg: #1e293b;
+    --text-light: #f8fafc;
+    --text-dim: #94a3b8;
+    --success: #22c55e;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background: var(--dark-bg);
+    color: var(--text-light);
+    height: 100vh;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Loading Screen */
+.loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--dark-bg), #1e293b);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.loading-content {
+    text-align: center;
+    animation: fadeIn 0.5s ease-in;
+}
+
+.aura-logo {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    animation: pulse 2s infinite;
+}
+
+.loading-bar {
+    width: 200px;
+    height: 6px;
+    background: #334155;
+    border-radius: 3px;
+    margin: 2rem auto;
+    overflow: hidden;
+}
+
+.loading-progress {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+    border-radius: 3px;
+    animation: loading 2s ease-in-out;
+}
+
+.loading-steps {
+    margin-top: 2rem;
+}
+
+.step {
+    margin: 0.5rem 0;
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+}
+
+.step.active {
+    color: var(--text-light);
+    font-weight: 600;
+}
+
+/* Main App */
+.app-container {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    max-width: 400px;
+    margin: 0 auto;
+    background: var(--dark-bg);
+    position: relative;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Header */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: var(--card-bg);
+    border-bottom: 1px solid #334155;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.gps-status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--text-dim);
+}
+
+.gps-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--warning);
+    animation: gpsPulse 2s infinite;
+}
+
+.gps-dot.active {
+    background: var(--safe);
+    animation: gpsPulseActive 1s infinite;
+}
+
+@keyframes gpsPulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+@keyframes gpsPulseActive {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.2); opacity: 0.7; }
+}
+
+.safety-score {
+    text-align: center;
+}
+
+.score-circle {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: conic-gradient(var(--safe) 0% 0%, #334155 0% 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: all 0.5s ease;
+}
+
+.score-label {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    margin-top: 0.25rem;
+}
+
+/* Sections */
+section {
+    margin: 0.75rem;
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 1rem;
+    border: 1px solid #334155;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.section-header h3 {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    font-weight: 600;
+}
+
+.refresh-btn, .add-btn {
+    background: #334155;
+    border: none;
+    border-radius: 8px;
+    padding: 0.5rem;
+    color: var(--text-light);
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.alert-badge {
+    background: var(--primary);
+    color: white;
+    padding: 0.25rem 0.5rem;
+    border-radius: 10px;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+/* Location Section */
+.location-info {
+    text-align: center;
+}
+
+.address {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--text-light);
+}
+
+.coordinates {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    margin-bottom: 1rem;
+    font-family: monospace;
+}
+
+.location-stats {
+    display: flex;
+    justify-content: space-around;
+    padding-top: 1rem;
+    border-top: 1px solid #334155;
+}
+
+.stat {
+    text-align: center;
+}
+
+.stat-value {
+    display: block;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--safe);
+}
+
+.stat-label {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+}
+
+/* Alerts */
+.alerts-container {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.alert-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem;
+    background: #334155;
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+    border-left: 4px solid var(--warning);
+    animation: slideIn 0.3s ease-out;
+}
+
+.alert-item.info {
+    border-left-color: var(--safe);
+}
+
+.alert-item.danger {
+    border-left-color: var(--danger);
+    animation: alertPulse 2s infinite;
+}
+
+.alert-icon {
+    font-size: 1.2rem;
+}
+
+.alert-content {
+    flex: 1;
+}
+
+.alert-title {
+    font-weight: 600;
+    font-size: 0.8rem;
+    margin-bottom: 0.25rem;
+}
+
+.alert-message {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+}
+
+@keyframes alertPulse {
+    0%, 100% { border-left-color: var(--danger); }
+    50% { border-left-color: #fca5a5; }
+}
+
+/* Contacts */
+.contacts-list {
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem;
+    background: #334155;
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+}
+
+.contact-item.default {
+    background: rgba(220, 38, 38, 0.1);
+    border: 1px solid rgba(220, 38, 38, 0.3);
+}
+
+.contact-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+
+.contact-info {
+    flex: 1;
+}
+
+.contact-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.contact-number {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+}
+
+.contact-call {
+    background: var(--safe);
+    border: none;
+    border-radius: 8px;
+    padding: 0.5rem;
+    color: white;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+/* Tools Section */
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+}
+
+.tool-btn {
+    background: #334155;
+    border: 1px solid #475569;
+    border-radius: 12px;
+    padding: 1rem 0.5rem;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.tool-btn:active {
+    background: var(--primary);
+    transform: scale(0.95);
+}
+
+.tool-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.tool-icon {
+    font-size: 1.5rem;
+}
+
+.tool-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.tool-status {
+    font-size: 0.6rem;
+    padding: 0.2rem 0.5rem;
+    background: #475569;
+    border-radius: 10px;
+    color: var(--text-dim);
+}
+
+.tool-status.on {
+    background: var(--safe);
+    color: white;
+}
+
+/* Quick Actions */
+.quick-actions {
+    padding: 0.75rem;
+}
+
+.action-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 2fr;
+    gap: 0.75rem;
+}
+
+.action-btn {
+    border: none;
+    border-radius: 12px;
+    padding: 1rem;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.2s ease;
+}
+
+.action-btn:active {
+    transform: scale(0.95);
+}
+
+.action-btn.secondary {
+    background: #334155;
+    border: 1px solid #475569;
+}
+
+.action-btn.primary {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    border: none;
+}
+
+.action-icon {
+    font-size: 1.2rem;
+}
+
+/* Emergency Footer */
+.emergency-footer {
+    padding: 1rem;
+    margin-top: auto;
+    background: var(--dark-bg);
+    border-top: 1px solid #334155;
+}
+
+.emergency-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--danger), #b91c1c);
+    border: none;
+    border-radius: 16px;
+    padding: 1.5rem;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    box-shadow: 0 8px 32px rgba(220, 38, 38, 0.3);
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.emergency-btn:active {
+    transform: scale(0.98);
+    box-shadow: 0 4px 16px rgba(220, 38, 38, 0.4);
+}
+
+.emergency-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+.emergency-btn:active::before {
+    left: 100%;
+}
+
+.emergency-icon {
+    font-size: 1.5rem;
+    animation: emergencyPulse 2s infinite;
+}
+
+@keyframes emergencyPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* Modals */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 1rem;
+}
+
+.modal-content {
+    background: var(--card-bg);
+    padding: 2rem;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 350px;
+    border: 1px solid #475569;
+    animation: modalSlideIn 0.3s ease-out;
+}
+
+.modal-content.emergency-active {
+    border: 2px solid var(--danger);
+    animation: emergencyModalPulse 1s infinite;
+}
+
+@keyframes emergencyModalPulse {
+    0%, 100% { border-color: var(--danger); }
+    50% { border-color: #fca5a5; }
+}
+
+@keyframes modalSlideIn {
+    from {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Permission Modal */
+.permission-list {
+    margin: 1.5rem 0;
+    list-style: none;
+}
+
+.permission-list li {
+    padding: 0.75rem;
+    background: #334155;
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.permission-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+/* Emergency Modal */
+.emergency-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.emergency-timer {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--danger);
+    margin: 1rem 0;
+    animation: timerPulse 1s infinite;
+}
+
+@keyframes timerPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.emergency-status {
+    margin: 1.5rem 0;
+}
+
+.status-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem;
+    background: rgba(220, 38, 38, 0.1);
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+}
+
+.status-icon {
+    font-size: 1.2rem;
+}
+
+.status-text {
+    font-size: 0.9rem;
+}
+
+.emergency-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+/* Buttons */
+.btn-primary, .btn-secondary {
+    flex: 1;
+    border: none;
+    border-radius: 12px;
+    padding: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-secondary {
+    background: #334155;
+    color: var(--text-light);
+    border: 1px solid #475569;
+}
+
+.btn-primary:active, .btn-secondary:active {
+    transform: scale(0.95);
+}
+
+/* Form Elements */
+.form-input {
+    width: 100%;
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+    background: #334155;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+/* Trip Modal */
+.trip-info {
+    background: #334155;
+    border-radius: 12px;
+    padding: 1rem;
+    margin: 1rem 0;
+}
+
+.trip-stat {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+}
+
+.trip-stat:last-child {
+    margin-bottom: 0;
+}
+
+.trip-label {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+}
+
+.trip-value {
+    font-weight: 600;
+    color: var(--safe);
+}
+
+.trip-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+/* Notifications */
+.notification-container {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 1001;
+    max-width: 300px;
+}
+
+.notification {
+    background: var(--card-bg);
+    border-left: 4px solid var(--safe);
+    padding: 1rem;
+    margin-bottom: 0.5rem;
+    border-radius: 8px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    animation: notificationSlideIn 0.3s ease-out;
+}
+
+.notification.warning {
+    border-left-color: var(--warning);
+}
+
+.notification.danger {
+    border-left-color: var(--danger);
+}
+
+.notification.success {
+    border-left-color: var(--success);
+}
+
+@keyframes notificationSlideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-10px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes loading {
+    0% { width: 0%; }
+    100% { width: 100%; }
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    .app-container {
+        max-width: 100%;
+    }
+    
+    section {
+        margin: 0.5rem;
+    }
+    
+    .tools-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion) {
+    .emergency-btn, .alert-item, .notification, .modal-content {
+        animation: none;
+    }
+}
